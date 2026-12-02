@@ -121,6 +121,8 @@
 .email .pdf-badge { background: #dc2626; color: #fff; font-weight: 700; font-size: 11px; padding: 1px 5px; border-radius: 3px; }
 .email .pdf-text { padding: 14px 18px; }
 .email .pdf-text strong { background: #fde68a; }
+.email .pdf-badge-doc { background: #2b579a; }
+.email .pdf-text del { text-decoration: none; border-bottom: 2px dotted #dc2626; }
 .email .doc-text p { font-family: "Times New Roman", Times, serif; font-size: 17px; margin: 0 0 12px; }
 
 .email .beat { font-style: italic; color: #6b7280; text-align: center; margin: 24px 0; }

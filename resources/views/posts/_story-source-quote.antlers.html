@@ -5,7 +5,8 @@
     With a speaker and a photo (or `bubble` on, for someone with no photo) it becomes a
     speech bubble from that person instead, for when the point is who said it. The optional stamp is the joke slapped on top.
     `document` sets legislation and orders on paper instead; `pdf` shows a report or study
-    as an excerpt of a PDF page in a viewer bar. A `headline` makes it a
+    as an excerpt of a PDF page in a viewer bar (a .doc link gets a DOC badge; ~~word~~ in
+    the excerpt draws a red spell-check squiggle under it). A `headline` makes it a
     clipping of a news story, with the outlet's logo when it's one we have. #}}
 {{ if headline }}
     {{ outlet = '' }}
@@ -57,7 +58,8 @@
     {{# A modern document (a report, a study): an excerpt of a PDF page under a viewer bar. #}}
     <figure class="story-pdf">
         <figcaption class="story-pdf__bar">
-            <span class="story-pdf__badge" aria-hidden="true">PDF</span>
+            {{# The badge follows the file: a Word document gets a blue DOC chip. #}}
+            {{ if source_url | lower | ends_with('.doc') || source_url | lower | ends_with('.docx') }}<span class="story-pdf__badge story-pdf__badge--doc" aria-hidden="true">DOC</span>{{ else }}<span class="story-pdf__badge" aria-hidden="true">PDF</span>{{ /if }}
             <span class="story-pdf__name">{{ if source_url }}<a href="{{ source_url }}">{{ source ?? 'Document' }}</a>{{ else }}{{ source }}{{ /if }}</span>
             {{ if page }}<span class="story-pdf__page">p. {{ page }}</span>{{ /if }}
         </figcaption>

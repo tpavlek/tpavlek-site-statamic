@@ -1746,6 +1746,18 @@ a.hub-more__head {
     background: linear-gradient(transparent 55%, #fde68a 55%);
 }
 
+/* ~~word~~ in an excerpt is the word processor's red squiggle: the source's own typo, shown as found. */
+.content .story-pdf__text del {
+    text-decoration: underline wavy #dc2626;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: none;
+}
+
+.content .story-pdf__badge--doc {
+    background: #2b579a;
+}
+
 /* **bold** in a document is a highlighter stroke, like the clippings: the line that matters. */
 .content .story-document__text strong {
     font-weight: 700;

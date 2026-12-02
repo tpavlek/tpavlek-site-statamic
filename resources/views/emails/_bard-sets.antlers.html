@@ -123,7 +123,7 @@
         </table>
     {{ elseif pdf }}
         <div class="pdf">
-            <p class="pdf-bar"><span class="pdf-badge">PDF</span> {{ if source_url }}<a href="{{ source_url }}">{{ source }}</a>{{ else }}{{ source }}{{ /if }}{{ if page }} &middot; p. {{ page }}{{ /if }}</p>
+            <p class="pdf-bar">{{ if source_url | lower | ends_with('.doc') || source_url | lower | ends_with('.docx') }}<span class="pdf-badge pdf-badge-doc">DOC</span>{{ else }}<span class="pdf-badge">PDF</span>{{ /if }} {{ if source_url }}<a href="{{ source_url }}">{{ source }}</a>{{ else }}{{ source }}{{ /if }}{{ if page }} &middot; p. {{ page }}{{ /if }}</p>
             <div class="pdf-text">{{ quote | markdown }}</div>
         </div>
     {{ elseif document }}

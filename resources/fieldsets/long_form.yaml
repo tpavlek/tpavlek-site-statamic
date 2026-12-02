@@ -430,7 +430,7 @@ fields:
                   field:
                     type: toggle
                     display: 'PDF excerpt'
-                    instructions: 'For a report, study or other modern document: an excerpt of a PDF page, with the source (linked) as the file name in a viewer bar. Use Document instead for legislation.'
+                    instructions: 'For a report, study or other modern document: an excerpt of a PDF page, with the source (linked) as the file name in a viewer bar. A link ending in .doc gets a DOC badge. ~~word~~ in the quote draws a red spell-check squiggle under it. Use Document instead for legislation.'
                 -
                   handle: page
                   field:
