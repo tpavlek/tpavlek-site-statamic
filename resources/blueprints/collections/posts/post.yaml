@@ -21,6 +21,16 @@ tabs:
                 - videos
               type: entries
               display: 'Related Videos'
+          -
+            handle: follows_up
+            field:
+              type: entries
+              collections:
+                - videos
+              max_items: 1
+              mode: select
+              display: 'Follow-up to'
+              instructions: 'For a post that continues a video''s story, such as answering a comment on it. Both pages then show the story so far, and the video gets an "update" note pointing here.'
   sidebar:
     display: Sidebar
     sections:

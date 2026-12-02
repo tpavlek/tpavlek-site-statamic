@@ -13,7 +13,7 @@ use Statamic\Tags\Tags;
  *
  *     {{ video_thread }} {{ if parts }} … {{ /if }} {{ /video_thread }}
  *
- * - `parts`: every video in the story, oldest first, each with `part`, `title`, `url`,
+ * - `parts`: every part of the story (videos, and posts that follow one up), oldest first, each with `part`, `title`, `url`,
  *   `date` and `is_current`.
  * - `latest`: the newest part, but only when this page isn't it. That's the "there's an
  *   update" note, for readers who land on the original from search. Its `same_year` says
@@ -64,7 +64,9 @@ class VideoThread extends Tags
             'title' => $entry->value('title'),
             'url' => $entry->url(),
             'date' => Writing::date($entry),
-            'cover' => $entry->augmentedValue('thumbnail')?->value()?->url(),
+            // A post in the thread has no video cover; its share card stands in.
+            'cover' => $entry->augmentedValue('thumbnail')?->value()?->url()
+                ?? $entry->augmentedValue('og_image')?->value()?->url(),
             'summary' => $entry->augmentedValue('og_description')?->value(),
         ];
     }

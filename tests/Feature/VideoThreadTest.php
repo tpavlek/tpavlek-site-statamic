@@ -7,7 +7,7 @@ use Statamic\Facades\Entry as EntryFacade;
 use Tests\TestCase;
 
 /**
- * A story told across several videos: each sequel names the one before it in `follows_up`,
+ * A story told across several videos (or a video and a post that follows it up): each sequel names the one before it in `follows_up`,
  * and every part's page shows the whole chain, the earlier parts lead with an update, and
  * each article ends with a card for the next part.
  *
@@ -17,10 +17,16 @@ class VideoThreadTest extends TestCase
 {
     private const SLUGS = ['video-thread-test-one', 'video-thread-test-two', 'video-thread-test-three', 'video-thread-test-alone'];
 
+    private const POST_SLUG = 'video-thread-test-post';
+
     private function cleanup(): void
     {
         EntryFacade::query()->where('collection', 'videos')->get()
             ->filter(fn ($e) => in_array($e->slug(), self::SLUGS))
+            ->each->delete();
+
+        EntryFacade::query()->where('collection', 'posts')->get()
+            ->filter(fn ($e) => $e->slug() === self::POST_SLUG)
             ->each->delete();
     }
 
@@ -54,6 +60,24 @@ class VideoThreadTest extends TestCase
                     ? [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => "Article for {$slug}."]]]]
                     : null,
             ]));
+
+        $entry->save();
+
+        return $entry;
+    }
+
+    private function makePost(string $slug, string $date, string $followsUp)
+    {
+        $entry = EntryFacade::make()
+            ->collection('posts')
+            ->slug($slug)
+            ->date($date)
+            ->published(true)
+            ->data([
+                'title' => "Thread test {$slug}",
+                'follows_up' => $followsUp,
+                'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => "Post for {$slug}."]]]],
+            ]);
 
         $entry->save();
 
@@ -109,6 +133,34 @@ class VideoThreadTest extends TestCase
             ->assertOk()
             ->assertSee('The story so far')
             ->assertSeeInOrder(['video-thread__update', $three->url(), 'Article for '.self::SLUGS[0], 'video-thread-next', $two->url()], false);
+    }
+
+    public function test_a_post_can_follow_up_a_video(): void
+    {
+        // Dated in the past: posts is a dated collection, and a post dated in the future
+        // isn't served yet.
+        $video = $this->makeVideo(self::SLUGS[0], '2001-01-01 00:00');
+        $post = $this->makePost(self::POST_SLUG, '2001-01-02', $video->id());
+
+        foreach ([$video, $post] as $part) {
+            $this->assertSame([$video->id(), $post->id()], VideoThread::for($part)->map->id()->all());
+        }
+
+        // The video leads with the update and ends on the post; the post, being the latest
+        // part, shows the story so far and nothing pointing onward.
+        $this->get($video->url())
+            ->assertOk()
+            ->assertSee('video-thread__update', false)
+            ->assertSee('video-thread-next', false)
+            ->assertSee('href="'.$post->url().'" class="video-thread__update"', false)
+            ->assertSee('href="'.$post->url().'" class="video-thread-next"', false);
+
+        $this->get($post->url())
+            ->assertOk()
+            ->assertSee('The story so far')
+            ->assertSee($video->url(), false)
+            ->assertDontSee('video-thread__update', false)
+            ->assertDontSee('video-thread-next', false);
     }
 
     public function test_the_latest_part_has_no_update_or_next_card(): void

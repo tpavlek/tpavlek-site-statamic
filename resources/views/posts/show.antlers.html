@@ -16,9 +16,17 @@
         {{ partial:posts/article-header :header_date="date" :dek="og_description" }}
     {{ /if }}
     <div class="post-content content">
+        {{# A post that follows up a video opens with the story so far, the way a sequel
+            video does. See App\Support\VideoThread. #}}
+        {{ video_thread }}
+            {{ if parts }}{{ partial:videos/thread }}{{ /if }}
+        {{ /video_thread }}
         {{ content }}
             {{ partial:posts/bard-sets }}
         {{ /content }}
+        {{ video_thread }}
+            {{ if next }}{{ partial:videos/thread-next }}{{ /if }}
+        {{ /video_thread }}
         {{ partial:hubs/more }}
     </div>
     {{# The subscribe box closes every post, unless one was placed in the body by hand (a

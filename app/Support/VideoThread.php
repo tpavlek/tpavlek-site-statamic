@@ -17,6 +17,10 @@ use Statamic\Facades\Entry as EntryFacade;
  *
  * It's a line, not a tree. If two videos both follow up the same one, the earlier-published
  * one continues the thread; there's no branching to draw.
+ *
+ * A part can also be a post: a written follow-up to a video (a reply to a comment on it,
+ * say) sets `follows_up` the same way and joins the chain like a sequel would. The name
+ * stayed VideoThread because every thread still starts from a video.
  */
 class VideoThread
 {
@@ -67,7 +71,7 @@ class VideoThread
         // Filtered in PHP, and read through collect(): the field may be stored as a bare id or
         // a one-item list, and the Stache index can't match either with a where clause.
         return EntryFacade::query()
-            ->where('collection', 'videos')
+            ->whereIn('collection', ['videos', 'posts'])
             ->where('published', true)
             ->get()
             ->filter(fn (Entry $candidate) => collect($candidate->value('follows_up'))->first() === $entry->id())
